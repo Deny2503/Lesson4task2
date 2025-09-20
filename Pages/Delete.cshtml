@@ -1,0 +1,12 @@
+﻿@page "{id:int}"
+@model Lesson4task2.Pages.DeleteModel
+@{
+}
+
+<h2>Видалити студента</h2>
+<p>Ви впевнені, що хочете видалити <strong>@Model.Student.FirstName @Model.Student.LastName</strong>?</p>
+
+<form method="post">
+    <button type="submit">Так, видалити</button>
+</form>
+<a asp-page="Index">Назад</a>

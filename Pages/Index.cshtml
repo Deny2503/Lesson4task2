@@ -1,0 +1,27 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h2>Список студентів</h2>
+<p><a asp-page="Create">Додати студента</a></p>
+<table class="table">
+    <thead>
+        <tr><th>Ім'я</th><th>Прізвище</th><th>Вік</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Students)
+        {
+            <tr>
+                <td>@s.FirstName</td>
+                <td>@s.LastName</td>
+                <td>@s.Age</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@s.Id">Редагувати</a> |
+                    <a asp-page="Delete" asp-route-id="@s.Id">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
